@@ -2,6 +2,8 @@
 
 A clean, responsive **Live Weather Dashboard** built with plain **HTML, CSS, and vanilla JavaScript (ES modules)**—no frameworks, no build step, and no API key required. It uses the free [Open-Meteo](https://open-meteo.com/) geocoding and forecast APIs.
 
+**Live Demo:** [https://meyarulmoorthi-hub.github.io/Live-Weather-Dashboard-with-Fetch-API/](https://meyarulmoorthi-hub.github.io/Live-Weather-Dashboard-with-Fetch-API/) *(available once GitHub Pages is enabled)*
+
 ## Features
 
 - **City search** via button click or the `Enter` key, with quick-try example chips.
