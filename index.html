@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A live weather dashboard powered by Open-Meteo with 5-day forecast, day/night themes, and robust error handling.">
+  <title>Live Weather Dashboard</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body data-theme="default">
+  <!-- Decorative atmospheric backdrop (aria-hidden so screen readers skip it) -->
+  <div class="sky-backdrop" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-mark" id="brand-icon" aria-hidden="true"></span>
+        <div>
+          <h1 class="app-title">Live Weather</h1>
+          <p class="app-subtitle">Real-time forecast powered by Open-Meteo</p>
+        </div>
+      </div>
+
+      <!-- Accessible temperature unit toggle -->
+      <div class="unit-toggle" role="group" aria-label="Temperature unit">
+        <button
+          type="button"
+          id="unit-c"
+          class="unit-btn"
+          data-unit="C"
+          aria-pressed="true"
+          aria-label="Celsius"
+        >°C</button>
+        <button
+          type="button"
+          id="unit-f"
+          class="unit-btn"
+          data-unit="F"
+          aria-pressed="false"
+          aria-label="Fahrenheit"
+        >°F</button>
+      </div>
+    </header>
+
+    <main id="main-content" class="app-main">
+      <!-- Search section: novalidate lets our JS display accessible custom messages -->
+      <section class="search-section" aria-label="City search">
+        <form id="search-form" class="search-form" novalidate autocomplete="off">
+          <label for="city-input" class="visually-hidden">City name</label>
+          <div class="search-input-wrap">
+            <span class="search-leading-icon" id="search-icon" aria-hidden="true"></span>
+            <input
+              type="text"
+              id="city-input"
+              name="city"
+              class="search-input"
+              placeholder="Search a city (e.g. São Paulo, Tokyo, St. John's)"
+              maxlength="80"
+              enterkeyhint="search"
+              aria-describedby="search-hint"
+            >
+          </div>
+          <button type="submit" id="search-button" class="search-button">
+            <span class="button-label">Search</span>
+          </button>
+        </form>
+        <p id="search-hint" class="search-hint">
+          Supports international city names with accents, spaces, hyphens, apostrophes, or periods.
+        </p>
+      </section>
+
+      <!-- Polite live region for status announcements (loading, city matches, updated weather) -->
+      <div id="status-announcer" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
+
+      <!-- Error banner area (assertive live region for immediate feedback) -->
+      <section id="error-container" class="error-region" aria-live="assertive" aria-atomic="true" hidden></section>
+
+      <!-- Multiple matching cities picker -->
+      <section id="choices-container" class="choices-section" aria-label="Matching cities" hidden></section>
+
+      <!-- Loading skeleton container -->
+      <section id="loading-container" class="loading-region" aria-label="Loading weather data" hidden></section>
+
+      <!-- Main weather results container (current card + 5-day forecast) -->
+      <section id="weather-container" class="weather-region" aria-live="polite" aria-label="Weather forecast" hidden></section>
+
+      <!-- Empty / first-visit welcome panel -->
+      <section id="welcome-container" class="welcome-card" aria-label="Getting started">
+        <div id="welcome-icon" class="welcome-icon" aria-hidden="true"></div>
+        <h2 class="welcome-title">Check the weather anywhere</h2>
+        <p class="welcome-text">
+          Enter a city name above to see current conditions, local time, and a 5-day forecast.
+        </p>
+        <div class="quick-cities" aria-label="Example cities">
+          <span class="quick-label">Try:</span>
+          <button type="button" class="quick-chip" data-city="Tokyo">Tokyo</button>
+          <button type="button" class="quick-chip" data-city="São Paulo">São Paulo</button>
+          <button type="button" class="quick-chip" data-city="St. John's">St. John's</button>
+          <button type="button" class="quick-chip" data-city="Winston-Salem">Winston-Salem</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>
+        Weather data by
+        <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>.
+        No API key required.
+      </p>
+    </footer>
+  </div>
+
+  <!-- type="module" enables ES import/export and defers execution until HTML is parsed -->
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
